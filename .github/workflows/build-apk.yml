@@ -24,17 +24,7 @@ jobs:
           npx cap sync android
       - name: Add Storage Permissions
         run: |
-          python3 - << 'PY'
-          p = 'android/app/src/main/AndroidManifest.xml'
-          s = open(p).read()
-          perms = '''    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-'''
-          if 'READ_MEDIA_IMAGES' not in s:
-              s = s.replace('<application', perms + '    <application', 1)
-              open(p, 'w').write(s)
-          PY
+          python3 -c "p='android/app/src/main/AndroidManifest.xml'; s=open(p).read(); perms='    <uses-permission android:name=\"android.permission.READ_MEDIA_IMAGES\" />\n    <uses-permission android:name=\"android.permission.READ_MEDIA_VIDEO\" />\n    <uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\" />\n'; open(p,'w').write(s.replace('<application', perms+'    <application', 1)) if 'READ_MEDIA_IMAGES' not in s else None"
       - name: Build Debug APK
         run: |
           cd android
