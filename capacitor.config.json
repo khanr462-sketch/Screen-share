@@ -1,0 +1,9 @@
+{
+  "appId": "com.aetheria.tvgallery",
+  "appName": "Aetheria TV Gallery",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}
